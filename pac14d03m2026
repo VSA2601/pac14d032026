@@ -1,0 +1,40 @@
+# Base class
+class Shape:
+    def area(self):
+        return 0
+
+    def perimeter(self):
+        return 0
+
+
+# Subclass for Rectangle
+class Rectangle(Shape):
+    def __init__(self, length, width):
+        self.length = length
+        self.width = width
+
+    def area(self):
+        return self.length * self.width
+
+    def perimeter(self):
+        return 2 * (self.length + self.width)
+
+
+# Subclass for Square (inherits from Rectangle)
+class Square(Rectangle):
+    def __init__(self, side):
+        # A square is just a rectangle with equal sides
+        super().__init__(side, side)
+
+
+# Main program
+if __name__ == "__main__":
+    # Create a rectangle object
+    rect = Rectangle(10, 5)
+    print("Rectangle Area:", rect.area())
+    print("Rectangle Perimeter:", rect.perimeter())
+
+    # Create a square object
+    sq = Square(7)
+    print("Square Area:", sq.area())
+    print("Square Perimeter:", sq.perimeter())
